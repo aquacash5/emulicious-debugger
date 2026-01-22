@@ -1,318 +1,318 @@
 {
-	"name": "emulicious-debugger",
-	"publisher": "emulicious",
-	"author": {
-		"name": "Calindro",
-		"url": "https://emulicious.net",
-		"email": "info@emulicious.net"
-	},
-	"license": "MIT",
-	"keywords": [
-		"debugger",
-		"debug",
-		"z80",
-		"z80-debug",
-		"emulicious",
-		"mastersystem",
-		"gamegear",
-		"gameboy",
-		"msx",
-		"assembler",
-		"z80asm",
-		"wla-dx",
-		"rgbds",
-		"gbz80",
-		"sjasm",
-		"sdcc",
-		"gbdk",
-		"devkitSMS",
-		"C"
-	],
-	"icon": "images/emulicious-logo.png",
-	"homepage": "https://emulicious.net",
-	"repository": {
-		"type": "git",
-		"url": "https://github.com/Calindro/emulicious-debugger"
-	},
-	"bugs": {
-		"url": "https://github.com/Calindro/emulicious-debugger/issues",
-		"email": "bugs@emulicious.net"
-	},
-	"private": true,
-	"displayName": "Emulicious Debugger",
-	"description": "This extension enables debugging with Emulicious in VS Code.",
-	"version": "1.3.0",
-	"engines": {
-		"vscode": "^1.34.0"
-	},
-	"categories": [
-		"Debuggers"
-	],
-	"activationEvents": [
-		"onDebug",
-		"onDebugDynamicConfigurations:emulicious-debugger",
-		"onCommand:emulicious-debugger.debugEditorContents",
-		"onCommand:emulicious-debugger.runEditorContents",
-		"onCommand:emulicious-debugger.attach"
-	],
-	"main": "./out/extension.js",
-	"contributes": {
-		"menus": {
-			"commandPalette": [
-				{
-					"command": "emulicious-debugger.runEditorContents",
-					"when": "false"
-				},
-				{
-					"command": "emulicious-debugger.debugEditorContents",
-					"when": "false"
-				}
-			],
-			"editor/title": [
-				{
-					"command": "emulicious-debugger.runEditorContents",
-					"when": "resourceLangId == emulicious-debugger.supportedRoms",
-					"group": "1_run@10"
-				},
-				{
-					"command": "emulicious-debugger.debugEditorContents",
-					"when": "resourceLangId == emulicious-debugger.supportedRoms",
-					"group": "1_run@20"
-				}
-			]
-		},
-		"commands": [
-			{
-				"command": "emulicious-debugger.debugEditorContents",
-				"title": "Debug File",
-				"icon": "$(debug-alt)",
-				"category": "Emulicious"
-			},
-			{
-				"command": "emulicious-debugger.runEditorContents",
-				"title": "Run File",
-				"icon": "$(play)",
-				"category": "Emulicious"
-			},
-			{
-				"command": "emulicious-debugger.attach",
-				"title": "Attach to Emulicious",
-				"icon": "$(debug-alt)",
-				"category": "Emulicious"
-			}
-		],
-		"breakpoints": [
-			{
-				"language": "emulicious-debugger.supportedRoms"
-			},
-			{
-				"language": "wla-dx-asm"
-			},
-			{
-				"language": "gbz80"
-			},
-			{
-				"language": "z80-asm"
-			},
-			{
-				"language": "z80-macroasm"
-			},
-			{
-				"language": "z80"
-			},
-			{
-				"language": "asm-collection"
-			},
-			{
-				"language": "z80-asm-meter"
-			},
-			{
-				"language": "c"
-			},
-			{
-				"language": "cpp"
-			}
-		],
-		"languages": [
-			{
-				"id": "emulicious-debugger.supportedRoms",
-				"extensions": [
-					".gb",
-					".gbc",
-					".pocket",
-					".sms",
-					".gg",
-					".sg",
-					".sc",
-					".rom",
-					".dsk",
-					".mx2"
-				]
-			}
-		],
-		"debuggers": [
-			{
-				"type": "emulicious-debugger",
-				"label": "Emulicious Debugger",
-				"languages": [
-					"emulicious-debugger.supportedRoms",
-					"wla-dx-asm",
-					"gbz80",
-					"z80-asm",
-					"z80-macroasm",
-					"z80",
-					"asm-collection",
-					"z80-asm-meter",
-					"c"
-				],
-				"configurationAttributes": {
-					"attach": {
-						"required": [
-							"port"
-						],
-						"properties": {
-							"port": {
-								"type": "number",
-								"description": "Port on which to attach to Emulicious.",
-								"default": 58870
-							},
-							"additionalSrcFolders": {
-								"type": "string",
-								"description": "Additional folders to search for source files separated by semi-colons."
-							},
-							"host": {
-								"type": "string",
-								"description": "The hostname to connect to."
-							}
-						}
-					},
-					"launch": {
-						"required": [
-							"program",
-							"port"
-						],
-						"properties": {
-							"program": {
-								"type": "string",
-								"description": "Absolute path to a program file.",
-								"default": "${workspaceFolder}/${command:AskForProgramName}"
-							},
-							"port": {
-								"type": "number",
-								"description": "Port on which to connect to Emulicious.",
-								"default": 58870
-							},
-							"stopOnEntry": {
-								"type": "boolean",
-								"description": "Automatically stop after launch.",
-								"default": true
-							},
-							"additionalSrcFolders": {
-								"type": "string",
-								"description": "Additional folders to search for source files; separated by semi-colons."
-							},
-							"emuliciousPath": {
-								"type": "string",
-								"description": "Path to Emulicious.exe, Emulicious.bat, Emulicious.jar or Emulicious folder."
-							},
-							"javaPath": {
-								"type": "string",
-								"description": "Path to the Java Runtime to use for Emulicious Debugger."
-							},
-							"host": {
-								"type": "string",
-								"description": "The hostname to connect to."
-							},
-							"system": {
-								"type": "string",
-								"description": "The system to emulate"
-							}
-						}
-					}
-				},
-				"initialConfigurations": [
-					{
-						"type": "emulicious-debugger",
-						"request": "launch",
-						"name": "Launch in Emulicious",
-						"program": "${workspaceFolder}/${command:AskForProgramName}",
-						"port": 58870,
-						"stopOnEntry": true
-					}
-				],
-				"configurationSnippets": [
-					{
-						"label": "Emulicious: Attach",
-						"body": {
-							"type": "emulicious-debugger",
-							"request": "attach",
-							"name": "Attach to Emulicious",
-							"port": 58870
-						}
-					},
-					{
-						"label": "Emulicious: Launch",
-						"body": {
-							"type": "emulicious-debugger",
-							"request": "launch",
-							"name": "Launch in Emulicious",
-							"program": "^\"\\${workspaceFolder}/\\${command:AskForProgramName}\"",
-							"port": 58870,
-							"stopOnEntry": true
-						}
-					}
-				],
-				"variables": {
-					"AskForProgramName": "emulicious-debugger.getProgramName"
-				}
-			}
-		],
-		"configuration": {
-			"type": "object",
-			"title": "Emulicious Debugger",
-			"properties": {
-				"emulicious-debugger.emuliciousPath": {
-					"type": "string",
-					"description": "Path to Emulicious.exe, Emulicious.bat, Emulicious.jar or Emulicious folder.",
-					"default": ""
-				},
-				"emulicious-debugger.javaPath": {
-					"type": "string",
-					"description": "Path to the Java Runtime to use for Emulicious Debugger. You can leave this field blank if Java is installed or you have downloaded Emulicious with Java.",
-					"default": ""
-				},
-				"emulicious-debugger.maxAttempts": {
-					"type": "number",
-					"description": "Maximum number of attempts for trying to connect to Emulicious after starting it. You can increase this number if your computer takes a while to start Emulicious.",
-					"default": 25
-				}
-			}
-		}
-	},
-	"scripts": {
-		"vscode:prepublish": "yarn run compile",
-		"compile": "tsc -p ./",
-		"lint": "eslint src --ext ts",
-		"watch": "tsc -watch -p ./",
-		"pretest": "yarn run compile && yarn run lint",
-		"test": "node ./out/test/runTest.js",
-		"package": "vsce package",
-		"publish": "vsce publish"
-	},
-	"dependencies": {
-		"vscode-debugadapter": "^1.41.1"
-	},
-	"devDependencies": {
-		"@types/glob": "^7.1.3",
-		"@types/mocha": "^8.0.0",
-		"@types/node": "^14.0.27",
-		"@types/vscode": "^1.34.0",
-		"@typescript-eslint/eslint-plugin": "^3.8.0",
-		"@typescript-eslint/parser": "^3.8.0",
-		"eslint": "^7.6.0",
-		"glob": "^7.1.6",
-		"mocha": "^9.2.0",
-		"typescript": "^3.8.3",
-		"vscode-test": "^1.4.0"
-	}
+  "name": "emulicious-debugger",
+  "publisher": "emulicious",
+  "author": {
+    "name": "Calindro",
+    "url": "https://emulicious.net",
+    "email": "info@emulicious.net"
+  },
+  "license": "MIT",
+  "keywords": [
+    "debugger",
+    "debug",
+    "z80",
+    "z80-debug",
+    "emulicious",
+    "mastersystem",
+    "gamegear",
+    "gameboy",
+    "msx",
+    "assembler",
+    "z80asm",
+    "wla-dx",
+    "rgbds",
+    "gbz80",
+    "sjasm",
+    "sdcc",
+    "gbdk",
+    "devkitSMS",
+    "C"
+  ],
+  "icon": "images/emulicious-logo.png",
+  "homepage": "https://emulicious.net",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Calindro/emulicious-debugger"
+  },
+  "bugs": {
+    "url": "https://github.com/Calindro/emulicious-debugger/issues",
+    "email": "bugs@emulicious.net"
+  },
+  "private": true,
+  "displayName": "Emulicious Debugger",
+  "description": "This extension enables debugging with Emulicious in VS Code.",
+  "version": "1.3.0",
+  "engines": {
+    "vscode": "^1.34.0"
+  },
+  "categories": [
+    "Debuggers"
+  ],
+  "activationEvents": [
+    "onDebug",
+    "onDebugDynamicConfigurations:emulicious-debugger",
+    "onCommand:emulicious-debugger.debugEditorContents",
+    "onCommand:emulicious-debugger.runEditorContents",
+    "onCommand:emulicious-debugger.attach"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "emulicious-debugger.runEditorContents",
+          "when": "false"
+        },
+        {
+          "command": "emulicious-debugger.debugEditorContents",
+          "when": "false"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "emulicious-debugger.runEditorContents",
+          "when": "resourceLangId == emulicious-debugger.supportedRoms",
+          "group": "1_run@10"
+        },
+        {
+          "command": "emulicious-debugger.debugEditorContents",
+          "when": "resourceLangId == emulicious-debugger.supportedRoms",
+          "group": "1_run@20"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "emulicious-debugger.debugEditorContents",
+        "title": "Debug File",
+        "icon": "$(debug-alt)",
+        "category": "Emulicious"
+      },
+      {
+        "command": "emulicious-debugger.runEditorContents",
+        "title": "Run File",
+        "icon": "$(play)",
+        "category": "Emulicious"
+      },
+      {
+        "command": "emulicious-debugger.attach",
+        "title": "Attach to Emulicious",
+        "icon": "$(debug-alt)",
+        "category": "Emulicious"
+      }
+    ],
+    "breakpoints": [
+      {
+        "language": "emulicious-debugger.supportedRoms"
+      },
+      {
+        "language": "wla-dx-asm"
+      },
+      {
+        "language": "gbz80"
+      },
+      {
+        "language": "z80-asm"
+      },
+      {
+        "language": "z80-macroasm"
+      },
+      {
+        "language": "z80"
+      },
+      {
+        "language": "asm-collection"
+      },
+      {
+        "language": "z80-asm-meter"
+      },
+      {
+        "language": "c"
+      },
+      {
+        "language": "cpp"
+      }
+    ],
+    "languages": [
+      {
+        "id": "emulicious-debugger.supportedRoms",
+        "extensions": [
+          ".gb",
+          ".gbc",
+          ".pocket",
+          ".sms",
+          ".gg",
+          ".sg",
+          ".sc",
+          ".rom",
+          ".dsk",
+          ".mx2"
+        ]
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "emulicious-debugger",
+        "label": "Emulicious Debugger",
+        "languages": [
+          "emulicious-debugger.supportedRoms",
+          "wla-dx-asm",
+          "gbz80",
+          "z80-asm",
+          "z80-macroasm",
+          "z80",
+          "asm-collection",
+          "z80-asm-meter",
+          "c"
+        ],
+        "configurationAttributes": {
+          "attach": {
+            "required": [
+              "port"
+            ],
+            "properties": {
+              "port": {
+                "type": "number",
+                "description": "Port on which to attach to Emulicious.",
+                "default": 58870
+              },
+              "additionalSrcFolders": {
+                "type": "string",
+                "description": "Additional folders to search for source files separated by semi-colons."
+              },
+              "host": {
+                "type": "string",
+                "description": "The hostname to connect to."
+              }
+            }
+          },
+          "launch": {
+            "required": [
+              "program",
+              "port"
+            ],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "Absolute path to a program file.",
+                "default": "${workspaceFolder}/${command:AskForProgramName}"
+              },
+              "port": {
+                "type": "number",
+                "description": "Port on which to connect to Emulicious.",
+                "default": 58870
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "description": "Automatically stop after launch.",
+                "default": true
+              },
+              "additionalSrcFolders": {
+                "type": "string",
+                "description": "Additional folders to search for source files; separated by semi-colons."
+              },
+              "emuliciousPath": {
+                "type": "string",
+                "description": "Path to Emulicious.exe, Emulicious.bat, Emulicious.jar or Emulicious folder."
+              },
+              "javaPath": {
+                "type": "string",
+                "description": "Path to the Java Runtime to use for Emulicious Debugger."
+              },
+              "host": {
+                "type": "string",
+                "description": "The hostname to connect to."
+              },
+              "system": {
+                "type": "string",
+                "description": "The system to emulate"
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "type": "emulicious-debugger",
+            "request": "launch",
+            "name": "Launch in Emulicious",
+            "program": "${workspaceFolder}/${command:AskForProgramName}",
+            "port": 58870,
+            "stopOnEntry": true
+          }
+        ],
+        "configurationSnippets": [
+          {
+            "label": "Emulicious: Attach",
+            "body": {
+              "type": "emulicious-debugger",
+              "request": "attach",
+              "name": "Attach to Emulicious",
+              "port": 58870
+            }
+          },
+          {
+            "label": "Emulicious: Launch",
+            "body": {
+              "type": "emulicious-debugger",
+              "request": "launch",
+              "name": "Launch in Emulicious",
+              "program": "^\"\\${workspaceFolder}/\\${command:AskForProgramName}\"",
+              "port": 58870,
+              "stopOnEntry": true
+            }
+          }
+        ],
+        "variables": {
+          "AskForProgramName": "emulicious-debugger.getProgramName"
+        }
+      }
+    ],
+    "configuration": {
+      "type": "object",
+      "title": "Emulicious Debugger",
+      "properties": {
+        "emulicious-debugger.emuliciousPath": {
+          "type": "string",
+          "description": "Path to Emulicious.exe, Emulicious.bat, Emulicious.jar or Emulicious folder.",
+          "default": ""
+        },
+        "emulicious-debugger.javaPath": {
+          "type": "string",
+          "description": "Path to the Java Runtime to use for Emulicious Debugger. You can leave this field blank if Java is installed or you have downloaded Emulicious with Java.",
+          "default": ""
+        },
+        "emulicious-debugger.maxAttempts": {
+          "type": "number",
+          "description": "Maximum number of attempts for trying to connect to Emulicious after starting it. You can increase this number if your computer takes a while to start Emulicious.",
+          "default": 25
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "yarn run compile",
+    "compile": "tsc -p ./",
+    "lint": "eslint src --ext ts",
+    "watch": "tsc -watch -p ./",
+    "pretest": "yarn run compile && yarn run lint",
+    "test": "node ./out/test/runTest.js",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "dependencies": {
+    "@vscode/debugadapter": "^1.68.0"
+  },
+  "devDependencies": {
+    "@types/glob": "^7.1.3",
+    "@types/mocha": "^8.0.0",
+    "@types/node": "^14.0.27",
+    "@types/vscode": "^1.34.0",
+    "@typescript-eslint/eslint-plugin": "^3.8.0",
+    "@typescript-eslint/parser": "^3.8.0",
+    "eslint": "^7.6.0",
+    "glob": "^7.1.6",
+    "mocha": "^11.7.5",
+    "typescript": "^3.8.3",
+    "vscode-test": "^1.4.0"
+  }
 }
