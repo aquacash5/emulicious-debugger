@@ -66,11 +66,9 @@ export function activate(context: vscode.ExtensionContext) {
 		}
 	}, vscode.DebugConfigurationProviderTriggerKind.Dynamic));
 
-	let factory: vscode.DebugAdapterDescriptorFactory = new EmuliciousDebugAdapterDescriptorFactory();
+	const factory = new EmuliciousDebugAdapterDescriptorFactory();
 	context.subscriptions.push(vscode.debug.registerDebugAdapterDescriptorFactory('emulicious-debugger', factory));
-	if ('dispose' in factory) {
-		context.subscriptions.push(factory);
-	}
+	context.subscriptions.push(factory);
 }
 
 export function deactivate() {}
