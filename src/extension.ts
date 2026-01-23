@@ -1,5 +1,4 @@
 import * as vscode from 'vscode';
-import { WorkspaceFolder, DebugConfiguration, ProviderResult, CancellationToken } from 'vscode';
 import * as net from 'node:net';
 import { spawn } from 'node:child_process';
 import * as fs from 'node:fs';
@@ -47,7 +46,7 @@ export function activate(context: vscode.ExtensionContext) {
 
 	context.subscriptions.push(vscode.debug.registerDebugConfigurationProvider('emulicious-debugger', new EmuliciousDebugConfigurationProvider()));
 	context.subscriptions.push(vscode.debug.registerDebugConfigurationProvider('emulicious-debugger', {
-		provideDebugConfigurations(folder: WorkspaceFolder | undefined): ProviderResult<DebugConfiguration[]> {
+		provideDebugConfigurations(folder: vscode.WorkspaceFolder | undefined): vscode.ProviderResult<vscode.DebugConfiguration[]> {
 			return [
 				{
 					type: 'emulicious-debugger',
@@ -75,7 +74,7 @@ export function deactivate() {}
 
 class EmuliciousDebugConfigurationProvider implements vscode.DebugConfigurationProvider {
 
-	resolveDebugConfiguration(folder: WorkspaceFolder | undefined, config: DebugConfiguration, token?: CancellationToken): ProviderResult<DebugConfiguration> {
+	resolveDebugConfiguration(folder: vscode.WorkspaceFolder | undefined, config: vscode.DebugConfiguration, token?: vscode.CancellationToken): vscode.ProviderResult<vscode.DebugConfiguration> {
 
 		if (!config.type && !config.request && !config.name) {
 			const editor = vscode.window.activeTextEditor;
