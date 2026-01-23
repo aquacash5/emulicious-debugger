@@ -1,9 +1,9 @@
 import * as vscode from 'vscode';
 import { WorkspaceFolder, DebugConfiguration, ProviderResult, CancellationToken } from 'vscode';
-import * as net from 'net';
-import { spawn } from 'child_process';
-import * as fs from 'fs';
-import * as path from 'path';
+import * as net from 'node:net';
+import { spawn } from 'node:child_process';
+import * as fs from 'node:fs';
+import * as path from 'node:path';
 
 const DEFAULT_PORT = 58870;
 
